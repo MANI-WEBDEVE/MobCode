@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* Official VS Code Dark+ Default Tokens (overridden dynamically by theme switcher) */
+  --vsc-bg: #1e1e1e;
+  --vsc-sidebar: #252526;
+  --vsc-activity: #333333;
+  --vsc-activity-fg: #858585;
+  --vsc-activity-active: #ffffff;
+  --vsc-titlebar: #3c3c3c;
+  --vsc-titlebar-fg: #cccccc;
+  --vsc-tab-inactive: #2d2d2d;
+  --vsc-tab-inactive-fg: #969696;
+  --vsc-border: #3c3c3c;
+  --vsc-border-subtle: #2b2b2b;
+  --vsc-hover: #2a2d2e;
+  --vsc-selection: #37373d;
+  --vsc-focus-selection: #04395e;
+  --vsc-input-bg: #3c3c3c;
+  --vsc-input-fg: #cccccc;
+  --vsc-accent: #007acc;
+  --vsc-accent-hover: #1177bb;
+  --vsc-statusbar: #007acc;
+  --vsc-statusbar-empty: #68217a;
+  --vsc-statusbar-running: #cc6633;
+  --vsc-statusbar-fg: #ffffff;
+  --vsc-text: #cccccc;
+  --vsc-text-strong: #ffffff;
+  --vsc-text-muted: #858585;
+  --vsc-btn-sec: #3c3c3c;
+  --vsc-btn-sec-hover: #4b4b4b;
+  --vsc-run-icon: #89d185;
+  --vsc-error: #f48771;
+  --vsc-warning: #cca700;
+  --vsc-dirty: #e2c08d;
+  --vsc-folder: #dcb67a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--vsc-bg);
+  color: var(--vsc-text);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+.font-code {
+  font-family: var(--font-mono);
+}
+
+/* Authentic VS Code scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(121, 121, 121, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(121, 121, 121, 0.6);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* CodeMirror Structural Polish */
+.cm-editor {
+  height: 100%;
+  outline: none !important;
+  font-family: var(--font-mono) !important;
+}
+
+.cm-editor .cm-scroller {
+  font-family: var(--font-mono) !important;
+  line-height: 1.55;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cm-editor .cm-line-error {
+  background-color: rgba(244, 135, 113, 0.16);
+}
+
+.cm-editor .cm-line-warning {
+  background-color: rgba(204, 167, 0, 0.14);
+}
+
+/* Theme-aware Find/Replace Panel inside CodeMirror */
+.cm-panels.cm-panels-top {
+  border-bottom: 1px solid var(--vsc-border) !important;
+  background-color: var(--vsc-sidebar) !important;
+  color: var(--vsc-text) !important;
+}
+
+.cm-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+}
+
+.cm-search input.cm-textfield {
+  background-color: var(--vsc-input-bg) !important;
+  border: 1px solid var(--vsc-border) !important;
+  color: var(--vsc-input-fg) !important;
+  padding: 3px 6px !important;
+  border-radius: 2px !important;
+  outline: none !important;
+}
+
+.cm-search input.cm-textfield:focus {
+  border-color: var(--vsc-accent) !important;
+}
+
+.cm-search button.cm-button {
+  background: var(--vsc-btn-sec) !important;
+  color: var(--vsc-text) !important;
+  border: 1px solid var(--vsc-border) !important;
+  border-radius: 2px !important;
+  padding: 2px 8px !important;
+  cursor: pointer;
+}
+
+.cm-search button.cm-button:hover {
+  background: var(--vsc-btn-sec-hover) !important;
+}
+
+.cm-search button[name="close"] {
+  color: var(--vsc-text) !important;
+  font-size: 16px !important;
+  cursor: pointer;
+}

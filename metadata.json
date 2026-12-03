@@ -1,0 +1,6 @@
+{
+  "name": "CodeDesk",
+  "description": "Personal VS Code-themed code editor and mobile-ready C++, Python, and multi-language compiler with cloud workspace sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
